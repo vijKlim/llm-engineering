@@ -1,0 +1,52 @@
+
+INIT:
+
+poetry new llm-engineerin
+
+Вот готовый рабочий pyproject.toml, использующий tool.poetry-формат, совместимый с --with / --without:
+
+[tool.poetry]
+name = "llm-engineers"
+version = "0.1.0"
+description = ""
+authors = ["Vitalii Klymenko <vitalii.klimenko@origin-data.com>"]
+readme = "README.md"
+packages = [{ include = "llm_engineers" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11"
+
+[tool.poetry.group.aws.dependencies]
+boto3 = "^1.26"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+rm -rf .venv
+
+poetry install --without aws
+================================================================================
+если изменил руками конфиг:
+poetry lock
+
+poetry install --without aws
+
+poetry self add 'poethepoet[poetry_plugin]'
+
+=================================================================================
+
+poetry run poe local-infrastructure-up
+poetry run poe local-infrastructure-down
+
+poetry run poe run-digital-data-etl
+
+=================================================================================
+You could use shortcuts "Ctrl+Shift+P" and type "Python: Select Interpreter"
+
+=================================================================================
+Extensions VScode: MongoDB for VS Code
+Cmd + Shift + P for all MongoDB Command Palette options
+MongoDB: connection with Connnection string...
+mongodb://llm_engineering:llm_engineering@127.0.0.1:27017
+слева будет ярлик с монго
