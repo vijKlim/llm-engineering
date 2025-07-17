@@ -75,6 +75,7 @@ run-digital-data-etl = [
     "run-digital-data-etl-maxime",
     "run-digital-data-etl-paul",
 ]
+run-feature-engineering-pipeline = "poetry run python -m tools.run --no-cache --run-feature-engineering"
 
 # Infrastructure
 ## Local infrastructure

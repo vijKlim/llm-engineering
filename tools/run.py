@@ -7,6 +7,7 @@ from loguru import logger
 from llm_engineering import settings
 from pipelines import (
     digital_data_etl,
+    feature_engineering,
 )
 
 @click.command(
@@ -54,6 +55,13 @@ Examples:
     default="digital_data_etl_paul_iusztin.yaml",
     help="Filename of the ETL config file.",
 )
+@click.option(
+    "--run-feature-engineering",
+    is_flag=True,
+    default=False,
+    help="Whether to run the FE pipeline.",
+)
+
 def main(
     no_cache: bool = False,
     run_end_to_end_data: bool = False,
@@ -90,6 +98,12 @@ def main(
         assert pipeline_args["config_path"].exists(), f"Config file not found: {pipeline_args['config_path']}"
         pipeline_args["run_name"] = f"digital_data_etl_run_{dt.now().strftime('%Y_%m_%d_%H_%M_%S')}"
         digital_data_etl.with_options(**pipeline_args)(**run_args_etl)
+
+    if run_feature_engineering:
+        run_args_fe = {}
+        pipeline_args["config_path"] = root_dir / "configs" / "feature_engineering.yaml"
+        pipeline_args["run_name"] = f"feature_engineering_run_{dt.now().strftime('%Y_%m_%d_%H_%M_%S')}"
+        feature_engineering.with_options(**pipeline_args)(**run_args_fe)
 
 if __name__ == "__main__":
     main()

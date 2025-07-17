@@ -40,6 +40,7 @@ poetry run poe local-infrastructure-up
 poetry run poe local-infrastructure-down
 
 poetry run poe run-digital-data-etl
+poetry run poe run-feature-engineering-pipeline
 
 =================================================================================
 You could use shortcuts "Ctrl+Shift+P" and type "Python: Select Interpreter"
