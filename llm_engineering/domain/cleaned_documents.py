@@ -21,7 +21,7 @@ class CleanedPostDocument(CleanedDocument):
         use_vector_index = False
 
 class CleanedArticleDocument(CleanedDocument):
-    image: Optional[str] = None
+    link: str
 
     class Config:
         name = "cleaned_articles"
@@ -29,7 +29,8 @@ class CleanedArticleDocument(CleanedDocument):
         use_vector_index = False
 
 class CleanedRepositoryDocument(CleanedDocument):
-    image: Optional[str] = None
+    name: str
+    link: str
 
     class Config:
         name = "cleaned_repositories"

@@ -13,7 +13,7 @@ from llm_engineering.settings import settings
 
 from .base import SingletonMeta
 
-class EmbeddingModelSingelton(metaclass=SingletonMeta):
+class EmbeddingModelSingleton(metaclass=SingletonMeta):
     """
     A singleton class that provides a pre-trained transformer model for generating embeddings of input text.
     """

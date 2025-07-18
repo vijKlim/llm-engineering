@@ -1,3 +1,3 @@
-from .embeddings import EmbeddingModelSingelton
+from .embeddings import EmbeddingModelSingleton
 
-__all__ = ["EmbeddingModelSingelton"]
+__all__ = ["EmbeddingModelSingleton"]

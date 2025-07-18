@@ -10,7 +10,7 @@ from qdrant_client.http import exceptions
 from qdrant_client.http.models import Distance, VectorParams
 from qdrant_client.models import CollectionInfo, PointStruct, Record
 
-from llm_engineering.application.networks.embeddings import EmbeddingModelSingelton
+from llm_engineering.application.networks.embeddings import EmbeddingModelSingleton
 from llm_engineering.domain.exceptions import ImproperlyConfigured
 from llm_engineering.domain.types import DataCategory
 from llm_engineering.infrastructure.db.qdrant import connection
@@ -127,7 +127,7 @@ class VectorBaseDocument(BaseModel, Generic[T], ABC):
     @classmethod
     def _create_collection(cls, collection_name: str, use_vector_index: bool = True) -> bool:
         if use_vector_index is True:
-            vector_config = VectorParams(size=EmbeddingModelSingelton().embedding_size, distance=Distance.COSINE)
+            vector_config = VectorParams(size=EmbeddingModelSingleton().embedding_size, distance=Distance.COSINE)
         else:
             vector_config = {}
         
