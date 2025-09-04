@@ -1,0 +1,1 @@
+# This repository contains exercises and examples I implemented while studying the book LLM Engineer’s Handbook
